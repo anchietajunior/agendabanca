@@ -42,7 +42,7 @@
       <div class="prose prose-sm max-w-none">
         <p class="text-gray-700 leading-relaxed whitespace-pre-wrap"><%= thesis.description %></p>
       </div>
-    </div>
+  </div>
   <% end %>
 
   <!-- Estudantes -->
@@ -50,13 +50,13 @@
 
   <!-- Informações Adicionais -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-200">
-    <div>
+  <div>
       <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Data de Criação</h4>
       <p class="text-sm text-gray-700"><%= thesis.created_at.strftime("%d/%m/%Y às %H:%M") %></p>
-    </div>
-    <div>
+  </div>
+  <div>
       <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Última Atualização</h4>
       <p class="text-sm text-gray-700"><%= thesis.updated_at.strftime("%d/%m/%Y às %H:%M") %></p>
-    </div>
+  </div>
   </div>
 </div>

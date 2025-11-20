@@ -1,0 +1,55 @@
+<%= form_with(model: user, class: "contents") do |form| %>
+  <% if user.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
+      <h2 class="font-semibold mb-2"><%= pluralize(user.errors.count, "erro") %> impediu que este usuário fosse salvo:</h2>
+      <ul class="list-disc ml-6 space-y-1">
+        <% user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 space-y-5">
+    <div>
+      <%= form.label :name, "Nome", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= form.text_field :name, class: ["block shadow-sm rounded-md border px-3 py-2 w-full", {"border-gray-400 focus:outline-blue-600 focus:ring-blue-500 focus:border-blue-500": user.errors[:name].none?, "border-red-400 focus:outline-red-600 focus:ring-red-500 focus:border-red-500": user.errors[:name].any?}] %>
+    </div>
+
+    <div>
+      <%= form.label :email_address, "Email", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= form.email_field :email_address, class: ["block shadow-sm rounded-md border px-3 py-2 w-full", {"border-gray-400 focus:outline-blue-600 focus:ring-blue-500 focus:border-blue-500": user.errors[:email_address].none?, "border-red-400 focus:outline-red-600 focus:ring-red-500 focus:border-red-500": user.errors[:email_address].any?}] %>
+    </div>
+
+    <div>
+      <%= form.label :role, "Função", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= form.select :role,
+          options_for_select([
+            ["Professor", "professor"],
+            ["Administrador", "admin"]
+          ], user.role),
+          {},
+          { class: ["block shadow-sm rounded-md border px-3 py-2 w-full", {"border-gray-400 focus:outline-blue-600 focus:ring-blue-500 focus:border-blue-500": user.errors[:role].none?, "border-red-400 focus:outline-red-600 focus:ring-red-500 focus:border-red-500": user.errors[:role].any?}] } %>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div>
+        <%= form.label :password, user.persisted? ? "Nova Senha (deixe em branco para não alterar)" : "Senha", class: "block text-sm font-medium text-gray-700 mb-2" %>
+        <%= form.password_field :password, class: ["block shadow-sm rounded-md border px-3 py-2 w-full", {"border-gray-400 focus:outline-blue-600 focus:ring-blue-500 focus:border-blue-500": user.errors[:password].none?, "border-red-400 focus:outline-red-600 focus:ring-red-500 focus:border-red-500": user.errors[:password].any?}] %>
+        <% unless user.persisted? %>
+          <p class="mt-1 text-xs text-gray-500">Mínimo de 6 caracteres</p>
+        <% end %>
+      </div>
+
+      <div>
+        <%= form.label :password_confirmation, "Confirmação de Senha", class: "block text-sm font-medium text-gray-700 mb-2" %>
+        <%= form.password_field :password_confirmation, class: ["block shadow-sm rounded-md border px-3 py-2 w-full", {"border-gray-400 focus:outline-blue-600 focus:ring-blue-500 focus:border-blue-500": user.errors[:password_confirmation].none?, "border-red-400 focus:outline-red-600 focus:ring-red-500 focus:border-red-500": user.errors[:password_confirmation].any?}] %>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-200">
+      <%= form.submit class: "px-4 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-sm hover:shadow-md" %>
+    </div>
+  </div>
+<% end %>
+

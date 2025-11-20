@@ -1,0 +1,68 @@
+<!-- Error message -->
+<% if local_assigns[:error] %>
+  <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+    <%= error %>
+  </div>
+<% end %>
+
+<!-- Form -->
+<%= form_with url: add_committee_member_defense_path(defense), 
+              method: :post,
+              data: { turbo_frame: "add_committee_member_form" },
+              class: "space-y-4" do |form| %>
+  
+  <div data-controller="user-search" data-user-search-url-value="<%= add_committee_member_defense_path(defense, format: :json) %>">
+    <%= form.label :user_id, "Buscar professor", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    
+    <div class="relative">
+      <%= form.hidden_field :user_id, data: { user_search_target: "selected" } %>
+      <div class="relative">
+        <input
+          type="text"
+          placeholder="Digite o nome do professor..."
+          data-user-search-target="input"
+          data-action="input->user-search#search focus->user-search#search"
+          class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-2 border pr-10"
+          autocomplete="off"
+        />
+        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Results dropdown -->
+      <div
+        data-user-search-target="results"
+        class="hidden absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto"
+      >
+        <!-- Results will be inserted here -->
+      </div>
+    </div>
+    
+    <p class="mt-1 text-xs text-gray-500">Digite pelo menos 2 caracteres para buscar</p>
+  </div>
+
+  <div>
+    <%= form.label :role, "Função na Comissão", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <%= form.select :role,
+        options_for_select([
+          ["Orientador", "advisor"],
+          ["Avaliador", "examiner"]
+        ]),
+        { prompt: "Selecione a função" },
+        { class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-2 border" } %>
+  </div>
+
+  <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-200">
+    <button type="button"
+            class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            data-action="click->modal#close">
+      Cancelar
+    </button>
+    <%= form.submit "Adicionar", 
+        class: "px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors" %>
+  </div>
+<% end %>
+

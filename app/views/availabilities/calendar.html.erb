@@ -1,0 +1,124 @@
+<% content_for :title, "Calendário de Disponibilidades" %>
+
+<div class="w-full">
+  <!-- Cabeçalho -->
+  <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6 p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Calendário de Disponibilidades</h1>
+        <p class="text-sm text-gray-600">Selecione os blocos de 30 minutos em que você está disponível</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <%= link_to calendar_availabilities_path(week_start: (@week_start - 1.week).to_s), 
+            class: "inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" do %>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        <% end %>
+        <%= link_to calendar_availabilities_path(week_start: Date.current.beginning_of_week.to_s),
+            class: "inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" do %>
+          Hoje
+        <% end %>
+        <%= link_to calendar_availabilities_path(week_start: (@week_start + 1.week).to_s),
+            class: "inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" do %>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        <% end %>
+      </div>
+    </div>
+    <div class="mt-4 pt-4 border-t border-gray-200">
+      <p class="text-sm text-gray-600">
+        <span class="font-medium">Semana:</span> 
+        <%= @week_start.strftime("%d/%m/%Y") %> - <%= @week_end.strftime("%d/%m/%Y") %>
+      </p>
+    </div>
+  </div>
+
+  <!-- Calendário -->
+  <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6" data-controller="availability-calendar">
+    <%= form_tag create_from_calendar_availabilities_path, method: :post,
+        data: { availability_calendar_target: "form" },
+        class: "space-y-6" do %>
+      
+      <!-- Horários do dia (8h às 22h) -->
+      <% hours = (8..21).to_a %>
+      <% days = (@week_start..@week_end).to_a %>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr>
+              <th class="sticky left-0 z-10 bg-white border-r border-gray-200 p-3 text-left text-xs font-semibold text-gray-500 uppercase w-24"></th>
+              <% days.each do |day| %>
+                <th class="border-b border-gray-200 p-3 text-center text-xs font-semibold text-gray-500 uppercase min-w-[120px]">
+                  <div><%= %w[Dom Seg Ter Qua Qui Sex Sáb][day.wday] %></div>
+                  <div class="text-sm font-bold text-gray-900 mt-1"><%= day.day %></div>
+                </th>
+              <% end %>
+            </tr>
+          </thead>
+          <tbody>
+            <% hours.each do |hour| %>
+              <% [0, 30].each do |minute| %>
+                <tr>
+                  <% if minute == 0 %>
+                    <td rowspan="2" class="sticky left-0 z-10 bg-gray-50 border-r border-gray-200 p-2 text-xs font-medium text-gray-700 text-center align-middle">
+                      <%= sprintf("%02d:%02d", hour, minute) %>
+                    </td>
+                  <% end %>
+                  <% days.each do |day| %>
+                    <% block_time = Time.zone.local(day.year, day.month, day.day, hour, minute) %>
+                    <% block_id = "#{day.to_s}_#{hour}_#{minute}" %>
+                    <% is_selected = @existing_availabilities.any? { |a| 
+                         a.start_time.to_date == day && 
+                         a.start_time.hour == hour && 
+                         a.start_time.min == minute &&
+                         (a.end_time - a.start_time).to_i == 1800 # 30 minutos em segundos
+                       } %>
+                    <td class="border border-gray-200 p-1">
+                      <button
+                        type="button"
+                        class="w-full h-12 rounded transition-all duration-150 <%= is_selected ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-50 hover:bg-blue-100' %> <%= is_selected ? 'text-white' : 'text-gray-700' %>"
+                        data-availability-calendar-target="block"
+                        data-action="click->availability-calendar#toggleBlock"
+                        data-block-time="<%= block_time.iso8601 %>"
+                        data-selected="<%= is_selected %>"
+                      >
+                        <span class="text-xs font-medium">
+                          <%= sprintf("%02d:%02d", hour, minute) %>
+                        </span>
+                      </button>
+                      <%= hidden_field_tag "blocks[][start_time]", 
+                          block_time.iso8601,
+                          id: "block_#{block_id}",
+                          name: is_selected ? "blocks[][start_time]" : nil,
+                          data: { availability_calendar_target: "hiddenInput", block_time: block_time.iso8601 },
+                          disabled: !is_selected %>
+                    </td>
+                  <% end %>
+                </tr>
+              <% end %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Ações -->
+      <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+        <div class="text-sm text-gray-600">
+          <span data-availability-calendar-target="selectedCount" class="font-medium text-blue-600">0</span> blocos selecionados
+        </div>
+        <div class="flex items-center gap-3">
+          <%= link_to availabilities_path, class: "inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" do %>
+            Cancelar
+          <% end %>
+          <%= submit_tag "Salvar Disponibilidades", 
+              class: "inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-sm hover:shadow-md",
+              data: { availability_calendar_target: "submitButton" } %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
