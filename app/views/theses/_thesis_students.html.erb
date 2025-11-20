@@ -1,0 +1,80 @@
+<div id="thesis_students">
+  <% if thesis.students.any? %>
+    <div class="bg-white rounded-lg p-5 border border-gray-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Estudantes</h3>
+        <% if thesis.students.count < 2 %>
+        <%= link_to "#",
+            class: "inline-flex items-center px-3 py-1.5 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors",
+            data: { 
+              controller: "modal-link", 
+              action: "click->modal-link#open",
+              modal_link_url_value: add_student_thesis_path(thesis, format: :turbo_stream)
+            } do %>
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Adicionar Estudante
+          <% end %>
+        <% end %>
+      </div>
+      <div class="space-y-3">
+        <% thesis.students.each do |student| %>
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <div class="flex items-center flex-1">
+              <div class="flex-shrink-0">
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                  <span class="text-blue-600 font-semibold text-sm">
+                    <%= student.name&.first&.upcase || '?' %>
+                  </span>
+                </div>
+              </div>
+              <div class="ml-4 flex-1">
+                <p class="text-base font-medium text-gray-900"><%= student.name %></p>
+                <% if student.registration_number %>
+                  <p class="text-sm text-gray-600">Matrícula: <%= student.registration_number %></p>
+                <% end %>
+                <% if student.email %>
+                  <p class="text-sm text-gray-600"><%= student.email %></p>
+                <% end %>
+              </div>
+            </div>
+            <%= button_to remove_student_thesis_path(thesis, student_id: student.id),
+                method: :delete,
+                class: "ml-4 text-red-600 hover:text-red-700 transition-colors",
+                data: { turbo_confirm: "Tem certeza que deseja remover este estudante?" },
+                title: "Remover estudante" do %>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center text-gray-500">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <span class="text-sm font-medium">Nenhum estudante associado a esta tese</span>
+        </div>
+        <%= link_to "#",
+            class: "inline-flex items-center px-3 py-1.5 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors",
+            data: { 
+              controller: "modal-link", 
+              action: "click->modal-link#open",
+              modal_link_url_value: add_student_thesis_path(thesis, format: :turbo_stream)
+            } do %>
+          <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Adicionar Estudante
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+

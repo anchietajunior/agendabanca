@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  thesis: one
+  scheduled_at: 2025-11-20 01:34:34
+  duration_minutes: 1
+  location: MyString
+  status: MyString
+
+two:
+  thesis: two
+  scheduled_at: 2025-11-20 01:34:34
+  duration_minutes: 1
+  location: MyString
+  status: MyString

@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  thesis: one
+  student: one
+
+two:
+  thesis: two
+  student: two
