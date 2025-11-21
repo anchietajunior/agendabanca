@@ -36,7 +36,7 @@ class DefensesController < ApplicationController
   # PATCH/PUT /defenses/1
   def update
     @theses = Thesis.all.order(:title)
-    
+
     if @defense.update(defense_params)
       redirect_to @defense, notice: "Banca avaliativa atualizada com sucesso.", status: :see_other
     else
@@ -55,11 +55,11 @@ class DefensesController < ApplicationController
     @users = User.all.order(:name)
     @available_users = @users.where.not(id: @defense.user_ids)
     @search_query = params[:search]
-    
+
     if @search_query.present?
       @available_users = @available_users.where("LOWER(name) LIKE ?", "%#{@search_query.downcase}%")
     end
-    
+
     respond_to do |format|
       format.html { redirect_to @defense }
       format.turbo_stream
@@ -73,10 +73,10 @@ class DefensesController < ApplicationController
     @role = params[:role] || "examiner"
     @users = User.all.order(:name)
     @available_users = @users.where.not(id: @defense.user_ids)
-    
+
     if @defense.users.include?(@user)
       respond_to do |format|
-        format.turbo_stream { 
+        format.turbo_stream {
           render turbo_stream: turbo_stream.replace("add_committee_member_form", partial: "add_committee_member_form", locals: { defense: @defense, available_users: @available_users, error: "Este membro já está na comissão." })
         }
         format.html { redirect_to @defense, alert: "Este membro já está na comissão." }
@@ -85,11 +85,11 @@ class DefensesController < ApplicationController
     end
 
     committee_member = @defense.committee_members.build(user: @user, role: @role)
-    
+
     if committee_member.save
       @defense.reload
       respond_to do |format|
-        format.turbo_stream { 
+        format.turbo_stream {
           render turbo_stream: [
             turbo_stream.remove("add_committee_member_modal"),
             turbo_stream.replace("defense_committee_members", partial: "defense_committee_members", locals: { defense: @defense }),
@@ -99,11 +99,12 @@ class DefensesController < ApplicationController
         format.html { redirect_to @defense, notice: "Membro da comissão adicionado com sucesso." }
       end
     else
+      error_msg = committee_member.errors.full_messages.join(", ")
       respond_to do |format|
-        format.turbo_stream { 
-          render turbo_stream: turbo_stream.replace("add_committee_member_form", partial: "add_committee_member_form", locals: { defense: @defense, available_users: @available_users, error: committee_member.errors.full_messages.join(", ") })
+        format.turbo_stream {
+          render turbo_stream: turbo_stream.replace("add_committee_member_form", partial: "add_committee_member_form", locals: { defense: @defense, available_users: @available_users, error: error_msg })
         }
-        format.html { redirect_to @defense, alert: committee_member.errors.full_messages.join(", ") }
+        format.html { redirect_to @defense, alert: error_msg }
       end
     end
   end
@@ -113,7 +114,7 @@ class DefensesController < ApplicationController
     @user = User.find(params[:user_id])
     @defense.users.delete(@user)
     @defense.reload
-    
+
     respond_to do |format|
       format.turbo_stream {
         render turbo_stream: [
