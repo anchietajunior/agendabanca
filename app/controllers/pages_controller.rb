@@ -18,5 +18,23 @@ class PagesController < ApplicationController
   end
 
   def agenda
+    if authenticated?
+      # Bancas avaliativas em que o usuário está presente como membro da comissão
+      member_ids = Defense.joins(:committee_members)
+                          .where(committee_members: { user_id: Current.user.id })
+                          .pluck(:id)
+      
+      # Bancas avaliativas em que o usuário está presente como orientador da tese
+      advisor_ids = Defense.joins(thesis: :advisor)
+                           .where(theses: { advisor_id: Current.user.id })
+                           .pluck(:id)
+      
+      # Combina ambas as listas de IDs e remove duplicatas
+      all_ids = (member_ids + advisor_ids).uniq
+      
+      @defenses = Defense.where(id: all_ids)
+                        .includes(thesis: :advisor, users: [], committee_members: :user)
+                        .order(scheduled_at: :asc)
+    end
   end
 end

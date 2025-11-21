@@ -129,7 +129,11 @@ class DefensesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_defense
-      @defense = Defense.find(params.expect(:id))
+      @defense = Defense.includes(
+        thesis: :advisor,
+        users: [],
+        committee_members: :user
+      ).find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

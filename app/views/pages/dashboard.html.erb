@@ -3,7 +3,10 @@
 <div class="w-full">
   <div class="mb-6">
     <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
-    <p class="text-gray-600 mt-2">Bem-vindo, <%= Current.user&.name || 'Usuário' %>!</p>
+
+    <p class="text-gray-600 mt-2">
+      Bem-vindo, <%= Current.user&.name || 'Usuário' %>!
+    </p>
   </div>
 
   <% if authenticated? %>
@@ -12,12 +15,16 @@
       <div class="bg-white rounded-lg shadow-sm border border-gray-200">
         <div class="px-6 py-5 border-b border-gray-200">
           <div class="flex items-center justify-between">
-            <h2 class="text-xl font-semibold text-gray-900">Próximas Bancas Avaliativas</h2>
+            <h2 class="text-xl font-semibold text-gray-900">
+              Próximas Bancas Avaliativas
+            </h2>
+
             <%= link_to defenses_path, class: "text-sm text-blue-600 hover:text-blue-700 font-medium" do %>
               Ver todas
             <% end %>
           </div>
         </div>
+
         <div class="p-6">
           <% if @upcoming_defenses.any? %>
             <div class="space-y-4">
@@ -27,9 +34,20 @@
             </div>
           <% else %>
             <div class="text-center py-8">
-              <svg class="w-12 h-12 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              <svg
+                class="w-12 h-12 mx-auto text-gray-400 mb-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
+
               <p class="text-gray-500 font-medium">Nenhuma banca agendada</p>
             </div>
           <% end %>
@@ -40,12 +58,16 @@
       <div class="bg-white rounded-lg shadow-sm border border-gray-200">
         <div class="px-6 py-5 border-b border-gray-200">
           <div class="flex items-center justify-between">
-            <h2 class="text-xl font-semibold text-gray-900">Minhas Teses</h2>
+            <h2 class="text-xl font-semibold text-gray-900">
+              Minhas Orientações
+            </h2>
+
             <%= link_to theses_path, class: "text-sm text-blue-600 hover:text-blue-700 font-medium" do %>
               Ver todas
             <% end %>
           </div>
         </div>
+
         <div class="p-6">
           <% if @theses_as_advisor.any? %>
             <div class="space-y-4">
@@ -55,9 +77,20 @@
             </div>
           <% else %>
             <div class="text-center py-8">
-              <svg class="w-12 h-12 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              <svg
+                class="w-12 h-12 mx-auto text-gray-400 mb-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                />
               </svg>
+
               <p class="text-gray-500 font-medium">Nenhuma tese encontrada</p>
             </div>
           <% end %>
