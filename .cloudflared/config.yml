@@ -1,0 +1,7 @@
+tunnel: 093dad9c-29b7-411f-bff6-b1d1d8e65546
+credentials-file: /home/joseanchieta/Documents/Projects/agendabanca/.cloudflared/093dad9c-29b7-411f-bff6-b1d1d8e65546.json
+
+ingress:
+  - hostname: agendabanca.app
+    service: http://localhost:3003
+  - service: http_status:404
